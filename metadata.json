@@ -1,0 +1,6 @@
+{
+  "name": "AURA 3D - Hyper-Realistic Female Character Studio",
+  "description": "Interactive 3D female character studio featuring full Inverse Kinematics (IK), facial expressions and blendshapes, procedural PBR materials, dynamic adaptive lighting, physics collisions, and GLTF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
