@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://assets/cutscenes/opening_flashback/materials/estate_terrain_blend.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/opening_flashback/textures/tex_estate_grass_turf.jpg" id="2_grass"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/opening_flashback/textures/tex_estate_terrain_soil.jpg" id="3_soil"]
+[ext_resource type="Texture2D" path="res://assets/cutscenes/opening_flashback/textures/tex_estate_cobblestone.jpg" id="4_cobble"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/grass_tex = ExtResource("2_grass")
+shader_parameter/soil_tex = ExtResource("3_soil")
+shader_parameter/cobble_tex = ExtResource("4_cobble")
+shader_parameter/detail_uv_scale = 0.16
+shader_parameter/macro_uv_scale = 0.025
+shader_parameter/roughness_base = 0.92
