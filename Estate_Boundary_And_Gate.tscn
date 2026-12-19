@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_boundary_stone.tres" id="1_stone"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/gate_swing_controller.gd" id="2_gate_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/gate/Gate_WroughtIron_Leaf_Left.glb" id="3_leaf_left"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/gate/Gate_WroughtIron_Leaf_Right.glb" id="4_leaf_right"]
+
+[sub_resource type="BoxMesh" id="Mesh_SouthWallSegment"]
+material = ExtResource("1_stone")
+size = Vector3(52.8, 2.6, 0.65)
+
+[sub_resource type="BoxMesh" id="Mesh_SideWallSegment"]
+material = ExtResource("1_stone")
+size = Vector3(0.65, 2.6, 86.0)
+
+[sub_resource type="BoxMesh" id="Mesh_GatePillar"]
+material = ExtResource("1_stone")
+size = Vector3(1.4, 4.2, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_GatePillarCap"]
+material = ExtResource("1_stone")
+size = Vector3(1.68, 0.34, 1.68)
+
+[sub_resource type="BoxShape3D" id="Shape_Pillar"]
+size = Vector3(1.4, 4.2, 1.4)
+
+[sub_resource type="BoxShape3D" id="Shape_GateLeaf"]
+size = Vector3(2.52, 3.45, 0.16)
+
+[node name="Estate_Boundary_And_Gate" type="Node3D"]
+script = ExtResource("2_gate_ctrl")
+left_open_degrees = 26.0
+right_open_degrees = 14.0
+
+[node name="SouthWallWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.87, 1.28, 62.0)
+mesh = SubResource("Mesh_SouthWallSegment")
+
+[node name="SouthWallEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.87, 1.28, 62.0)
+mesh = SubResource("Mesh_SouthWallSegment")
+
+[node name="WestBoundaryWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.2, 1.28, 19.0)
+mesh = SubResource("Mesh_SideWallSegment")
+
+[node name="EastBoundaryWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.2, 1.28, 19.0)
+mesh = SubResource("Mesh_SideWallSegment")
+
+[node name="GatePillarWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 2.08, 62.0)
+mesh = SubResource("Mesh_GatePillar")
+
+[node name="PillarWestCol" type="StaticBody3D" parent="GatePillarWest"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GatePillarWest/PillarWestCol"]
+shape = SubResource("Shape_Pillar")
+
+[node name="GatePillarWestCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 4.35, 62.0)
+mesh = SubResource("Mesh_GatePillarCap")
+
+[node name="GatePillarEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 2.08, 62.0)
+mesh = SubResource("Mesh_GatePillar")
+
+[node name="PillarEastCol" type="StaticBody3D" parent="GatePillarEast"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GatePillarEast/PillarEastCol"]
+shape = SubResource("Shape_Pillar")
+
+[node name="GatePillarEastCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.77, 4.35, 62.0)
+mesh = SubResource("Mesh_GatePillarCap")
+
+[node name="GateHinge_Left" type="Node3D" parent="."]
+transform = Transform3D(1.21, 0, 0, 0, 1.21, 0, 0, 0, 1.21, -3.06, 0.0, 62.0)
+
+[node name="Gate_WroughtIron_Leaf_Left" parent="GateHinge_Left" instance=ExtResource("3_leaf_left")]
+
+[node name="GateLeafLeftCol" type="StaticBody3D" parent="GateHinge_Left"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateHinge_Left/GateLeafLeftCol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.26, 1.75, 0)
+shape = SubResource("Shape_GateLeaf")
+
+[node name="GateHinge_Right" type="Node3D" parent="."]
+transform = Transform3D(1.21, 0, 0, 0, 1.21, 0, 0, 0, 1.21, 3.06, 0.0, 62.0)
+
+[node name="Gate_WroughtIron_Leaf_Right" parent="GateHinge_Right" instance=ExtResource("4_leaf_right")]
+
+[node name="GateLeafRightCol" type="StaticBody3D" parent="GateHinge_Right"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateHinge_Right/GateLeafRightCol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 1.75, 0)
+shape = SubResource("Shape_GateLeaf")

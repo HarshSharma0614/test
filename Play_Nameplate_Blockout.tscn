@@ -1,0 +1,123 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/play_nameplate_controller.gd" id="1_ctrl"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ButtonFace"]
+albedo_color = Color(0.14, 0.13, 0.14, 1)
+metallic = 0.25
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_BronzeFrame"]
+albedo_color = Color(0.32, 0.24, 0.14, 1)
+metallic = 0.78
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="Mat_BackingPlaque"]
+albedo_color = Color(0.16, 0.12, 0.08, 1)
+metallic = 0.65
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Mat_StoneLedge"]
+albedo_color = Color(0.24, 0.22, 0.2, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Mesh_ButtonFace"]
+material = SubResource("Mat_ButtonFace")
+size = Vector3(1.24, 0.42, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_BronzeBacking"]
+material = SubResource("Mat_BackingPlaque")
+size = Vector3(1.42, 0.58, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameHoriz"]
+material = SubResource("Mat_BronzeFrame")
+size = Vector3(1.42, 0.055, 0.085)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameVert"]
+material = SubResource("Mat_BronzeFrame")
+size = Vector3(0.055, 0.56, 0.085)
+
+[sub_resource type="CylinderMesh" id="Mesh_Bolt"]
+material = SubResource("Mat_BronzeFrame")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.04
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_MountLedge"]
+material = SubResource("Mat_StoneLedge")
+size = Vector3(1.62, 0.12, 0.22)
+
+[node name="TEMP_BLOCKOUT_PlayNameplate" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="Nameplate_StoneLedge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0.04)
+mesh = SubResource("Mesh_MountLedge")
+
+[node name="PlayButton_Assembly" type="Node3D" parent="."]
+
+[node name="ButtonFace_Plate" type="MeshInstance3D" parent="PlayButton_Assembly"]
+mesh = SubResource("Mesh_ButtonFace")
+
+[node name="Nameplate_BronzeBacking" type="MeshInstance3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.026)
+visible = false
+mesh = SubResource("Mesh_BronzeBacking")
+
+[node name="Nameplate_Frame_Top" type="MeshInstance3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0.008)
+visible = false
+mesh = SubResource("Mesh_FrameHoriz")
+
+[node name="Nameplate_Frame_Bottom" type="MeshInstance3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.255, 0.008)
+visible = false
+mesh = SubResource("Mesh_FrameHoriz")
+
+[node name="Nameplate_Frame_Left" type="MeshInstance3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.665, 0, 0.008)
+visible = false
+mesh = SubResource("Mesh_FrameVert")
+
+[node name="Nameplate_Frame_Right" type="MeshInstance3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.665, 0, 0.008)
+visible = false
+mesh = SubResource("Mesh_FrameVert")
+
+[node name="Nameplate_CornerBolts" type="Node3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.042)
+visible = false
+
+[node name="Bolt_TL" type="MeshInstance3D" parent="PlayButton_Assembly/Nameplate_CornerBolts"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.59, 0.19, 0)
+mesh = SubResource("Mesh_Bolt")
+
+[node name="Bolt_TR" type="MeshInstance3D" parent="PlayButton_Assembly/Nameplate_CornerBolts"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.59, 0.19, 0)
+mesh = SubResource("Mesh_Bolt")
+
+[node name="Bolt_BL" type="MeshInstance3D" parent="PlayButton_Assembly/Nameplate_CornerBolts"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.59, -0.19, 0)
+mesh = SubResource("Mesh_Bolt")
+
+[node name="Bolt_BR" type="MeshInstance3D" parent="PlayButton_Assembly/Nameplate_CornerBolts"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.59, -0.19, 0)
+mesh = SubResource("Mesh_Bolt")
+
+[node name="PLAY_Text_Label3D" type="Label3D" parent="PlayButton_Assembly"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.046)
+pixel_size = 0.0032
+modulate = Color(0.95, 0.94, 0.9, 1)
+outline_modulate = Color(0.06, 0.05, 0.05, 1)
+text = "PLAY"
+font_size = 86
+outline_size = 12
+uppercase = true
+
+[node name="Nameplate_KeyLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.65, 1.35)
+light_color = Color(0.78, 0.84, 0.96, 1)
+light_energy = 1.15
+omni_range = 4.2
+omni_attenuation = 1.6

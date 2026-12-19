@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/character/temporary/AURA_Character_With_Outfit_And_Anime_Hair.glb" id="1_aura_temp"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/kavita_character_slot.gd" id="2_slot_ctrl"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_MemoryBackdrop"]
+albedo_color = Color(0.022, 0.02, 0.028, 1)
+roughness = 0.98
+
+[sub_resource type="StandardMaterial3D" id="Mat_MemoryFloor"]
+albedo_color = Color(0.035, 0.032, 0.04, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_SlotRing"]
+albedo_color = Color(0.86, 0.68, 0.34, 1)
+emission_enabled = true
+emission = Color(0.7, 0.45, 0.18, 1)
+emission_energy_multiplier = 0.6
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="Mesh_StageFloor"]
+material = SubResource("Mat_MemoryFloor")
+top_radius = 6.0
+bottom_radius = 6.0
+height = 0.1
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="Mesh_BackdropWall"]
+material = SubResource("Mat_MemoryBackdrop")
+size = Vector3(14.0, 8.0, 0.2)
+
+[sub_resource type="TorusMesh" id="Mesh_SlotFloorRing"]
+material = SubResource("Mat_SlotRing")
+inner_radius = 0.48
+outer_radius = 0.54
+rings = 24
+ring_segments = 8
+
+[node name="TEMP_BLOCKOUT_SuitMemoryStage" type="Node3D"]
+visible = false
+
+[node name="StageFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("Mesh_StageFloor")
+
+[node name="Backdrop_DarkMemoryWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -3.5)
+mesh = SubResource("Mesh_BackdropWall")
+
+[node name="Kavita_Flashback_Suit_VisualSlot" type="Node3D" parent="."]
+script = ExtResource("2_slot_ctrl")
+character_version_tag = "TEMP_AURA_SUIT_WARDROBE_PENDING"
+visual_slot_path = NodePath("VisualSlot")
+model_forward_sign = 1.0
+
+[node name="VisualSlot" type="Node3D" parent="Kavita_Flashback_Suit_VisualSlot"]
+
+[node name="AURA_TempCharacter_NeutralFace" parent="Kavita_Flashback_Suit_VisualSlot/VisualSlot" instance=ExtResource("1_aura_temp")]
+
+[node name="TEMP_BLOCKOUT_SuitSlotFloorRing" type="MeshInstance3D" parent="Kavita_Flashback_Suit_VisualSlot"]
+transform = Transform3D(1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("Mesh_SlotFloorRing")
+
+[node name="TEMP_BLOCKOUT_SuitDependencyBanner" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88, 0.0)
+pixel_size = 0.0022
+modulate = Color(0.95, 0.78, 0.42, 0.94)
+outline_modulate = Color(0.05, 0.05, 0.05, 1)
+text = "TEMP_BLOCKOUT: SUIT WARDROBE & V03 EMOTION PENDING"
+font_size = 34
+outline_size = 8
+
+[node name="MemoryKeyLight_Cool" type="SpotLight3D" parent="."]
+transform = Transform3D(0.906, -0.145, 0.398, 0, 0.94, 0.342, -0.423, -0.31, 0.852, 1.8, 2.5, 3.2)
+light_color = Color(0.78, 0.86, 1, 1)
+light_energy = 3.2
+spot_range = 10.0
+spot_angle = 42.0
+
+[node name="MemoryRimLight_WarmFireEcho" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.8, -1.4)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 2.8
+omni_range = 8.0
+omni_attenuation = 1.4

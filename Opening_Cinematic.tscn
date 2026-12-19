@@ -1,0 +1,230 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/opening_cinematic_master_director.gd" id="1_master"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Opening_Flashback.tscn" id="2_exterior"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/environment_state_controller.gd" id="3_env_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/scenes/Final_PLAY_PhysicalPlate.tscn" id="4_final_plate"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/scenes/Opening_MainMenu_Overlay.tscn" id="5_menu_overlay"]
+[ext_resource type="Shader" path="res://assets/cutscenes/opening_cinematic/resources/menu_floor_reveal.gdshader" id="6_floor_shader"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/scenes/Kavita_V04_CharacterRig.tscn" id="7_kavita_v04"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/trees/Tree_PartiallyBurned_Scorched.glb" id="8_burned_tree"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/scenes/Final_Burned_Bench.tscn" id="9_final_bench"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/scenes/Final_Broken_PhotoFrame.tscn" id="10_final_photo"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/opening_cinematic_audio_director.gd" id="11_audio_dir"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/cinematic_wind_controller.gd" id="12_wind_ctrl"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/environment_realism_overrider.gd" id="13_env_real"]
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_RoadFloor"]
+friction = 0.82
+bounce = 0.16
+
+[sub_resource type="BoxShape3D" id="Shape_RoadPhysicsFloor"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="ShaderMaterial" id="Mat_MenuFloorReveal"]
+render_priority = 0
+shader = ExtResource("6_floor_shader")
+shader_parameter/base_color = Color(0.036, 0.039, 0.048, 1)
+shader_parameter/roughness_val = 0.84
+shader_parameter/reveal_origin = Vector3(0, 0.025, 70.5)
+shader_parameter/reveal_radius = 0.0
+shader_parameter/edge_softness = 2.8
+shader_parameter/veil_opacity = 1.0
+
+[sub_resource type="PlaneMesh" id="Mesh_MenuFloorVeil"]
+material = SubResource("Mat_MenuFloorReveal")
+size = Vector2(70, 70)
+
+[sub_resource type="StandardMaterial3D" id="Mat_MemoryBackdrop"]
+albedo_color = Color(0.012, 0.011, 0.015, 1)
+roughness = 0.99
+
+[sub_resource type="StandardMaterial3D" id="Mat_MemoryFloor"]
+albedo_color = Color(0.032, 0.03, 0.036, 1)
+roughness = 0.86
+
+[sub_resource type="CylinderMesh" id="Mesh_StageFloor"]
+material = SubResource("Mat_MemoryFloor")
+top_radius = 6.0
+bottom_radius = 6.0
+height = 0.1
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="Mesh_BackdropWall"]
+material = SubResource("Mat_MemoryBackdrop")
+size = Vector3(14, 8, 0.2)
+
+[node name="Opening_Cinematic" type="Node3D"]
+script = ExtResource("1_master")
+
+[node name="CinematicCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.998, 0.047, 0, -0.047, 0.998, 0, 1.43, 71.56)
+current = true
+fov = 38.0
+far = 450.0
+
+[node name="Environment_Exterior" parent="." instance=ExtResource("2_exterior")]
+auto_play = false
+
+[node name="EnvironmentStateController" type="Node3D" parent="."]
+script = ExtResource("3_env_ctrl")
+exterior_root_path = NodePath("../Environment_Exterior")
+bench_blockout_path = NodePath("../Beat05_BurnedBench_Final")
+suit_memory_stage_path = NodePath("../Beat07_SuitMemory_StageBackdrop")
+
+[node name="PlayPlate_RigidBody" parent="." instance=ExtResource("4_final_plate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 70.5)
+
+[node name="Road_PhysicsFloor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 70.5)
+collision_layer = 1
+collision_mask = 0
+physics_material_override = SubResource("PhysMat_RoadFloor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Road_PhysicsFloor"]
+shape = SubResource("Shape_RoadPhysicsFloor")
+
+[node name="MenuFloor_DissolveVeil" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0255, 70.5)
+cast_shadow = 0
+mesh = SubResource("Mesh_MenuFloorVeil")
+
+[node name="Menu_Plate_KeySpot" type="SpotLight3D" parent="."]
+transform = Transform3D(0.978, -0.145, 0.148, 0, 0.714, 0.7, -0.208, -0.684, 0.698, 0.38, 2.85, 71.85)
+light_color = Color(0.94, 0.90, 0.84, 1)
+light_energy = 3.05
+shadow_enabled = true
+shadow_bias = 0.015
+spot_range = 14.0
+spot_attenuation = 1.18
+spot_angle = 48.0
+
+[node name="PlateSettle_RimFill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 69.85)
+light_color = Color(0.62, 0.72, 0.90, 1)
+light_energy = 0.0
+omni_range = 3.0
+omni_attenuation = 1.35
+
+[node name="Menu_Plate_HoverLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 70.95)
+light_color = Color(0.98, 0.85, 0.62, 1)
+light_energy = 0.0
+omni_range = 2.0
+omni_attenuation = 1.6
+
+[node name="Opening_MainMenu_Overlay" parent="." instance=ExtResource("5_menu_overlay")]
+
+[node name="Kavita_V04_CharacterRig" parent="." instance=ExtResource("7_kavita_v04")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.022, 64.2)
+visible = false
+
+[node name="Beat04_BurnedTree_Landmark" type="Node3D" parent="."]
+
+[node name="BurnedTree_TriggerAnchor" type="Marker3D" parent="Beat04_BurnedTree_Landmark"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, 47.2)
+
+[node name="BurnedTree_ScorchedLandmark" parent="Beat04_BurnedTree_Landmark" instance=ExtResource("8_burned_tree")]
+transform = Transform3D(-0.34, 0, 0.78, 0, 0.85, 0, -0.78, 0, -0.34, -7.4, 0, 47.2)
+
+[node name="Beat05_BurnedBench_Final" parent="." instance=ExtResource("9_final_bench")]
+transform = Transform3D(0.208, 0, 0.978, 0, 1, 0, -0.978, 0, 0.208, -10.8, 0, 33.6)
+
+[node name="BurnedBench_TriggerAnchor" type="Marker3D" parent="Beat05_BurnedBench_Final"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Beat06_BrokenPhotoFrame_Final" parent="." instance=ExtResource("10_final_photo")]
+transform = Transform3D(0.966, 0, -0.258, 0, 1, 0, 0.258, 0, 0.966, 0.32, 1.162, 6.68)
+
+[node name="PhotoFrame_DiscoveryAnchor" type="Marker3D" parent="Beat06_BrokenPhotoFrame_Final"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Beat07_SuitMemory_StageBackdrop" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -90)
+visible = false
+
+[node name="StageFloor" type="MeshInstance3D" parent="Beat07_SuitMemory_StageBackdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("Mesh_StageFloor")
+
+[node name="BackdropWall" type="MeshInstance3D" parent="Beat07_SuitMemory_StageBackdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -3.5)
+mesh = SubResource("Mesh_BackdropWall")
+
+[node name="MemoryKeyLight_Cool" type="SpotLight3D" parent="Beat07_SuitMemory_StageBackdrop"]
+transform = Transform3D(0.743, -0.225, 0.630, 0, 0.942, 0.336, -0.669, -0.250, 0.700, 2.15, 2.25, 2.10)
+light_color = Color(0.92, 0.89, 0.92, 1)
+light_energy = 2.05
+shadow_enabled = true
+shadow_bias = 0.015
+spot_range = 10.0
+spot_angle = 40.0
+
+[node name="MemoryRimLight_WarmFireEcho" type="OmniLight3D" parent="Beat07_SuitMemory_StageBackdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.85, -0.95)
+light_color = Color(1, 0.46, 0.16, 1)
+light_energy = 3.2
+omni_range = 8.0
+omni_attenuation = 1.45
+
+[node name="MemoryFaceFill_Soft" type="OmniLight3D" parent="Beat07_SuitMemory_StageBackdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1.48, 1.55)
+light_color = Color(0.76, 0.82, 0.94, 1)
+light_energy = 0.34
+omni_range = 4.5
+omni_attenuation = 1.7
+
+[node name="MemoryHorizon_FireGlow" type="OmniLight3D" parent="Beat07_SuitMemory_StageBackdrop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.65, -3.05)
+light_color = Color(1.0, 0.40, 0.12, 1)
+light_energy = 0.62
+omni_range = 6.2
+omni_attenuation = 1.45
+
+[node name="Story_Anchors_And_Waypoints" type="Node3D" parent="."]
+
+[node name="OuterGate_OpenAnchor" type="Marker3D" parent="Story_Anchors_And_Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 62)
+
+[node name="InnerEntrance_GateAnchor" type="Marker3D" parent="Story_Anchors_And_Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 5.67)
+
+[node name="InnerEntrance_HandContactAnchor" type="Marker3D" parent="Story_Anchors_And_Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 2.38, 5.68)
+
+[node name="InnerEntrance_PorchMoonFill" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, 8.2)
+light_color = Color(0.74, 0.84, 0.98, 1)
+light_energy = 1.45
+omni_range = 7.8
+omni_attenuation = 1.50
+
+[node name="Kavita_CinematicFaceKey" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.7, 63.2)
+light_color = Color(0.94, 0.90, 0.88, 1)
+light_energy = 0.0
+omni_range = 3.2
+omni_attenuation = 1.95
+
+[node name="Kavita_PortraitSoftKey" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 2.08, 65.85)
+light_color = Color(0.86, 0.88, 0.96, 1)
+light_energy = 0.0
+shadow_enabled = false
+spot_range = 8.5
+spot_attenuation = 1.80
+spot_angle = 48.0
+
+[node name="AudioDirector" type="Node3D" parent="."]
+script = ExtResource("11_audio_dir")
+
+[node name="WindController" type="Node3D" parent="."]
+script = ExtResource("12_wind_ctrl")
+exterior_root_path = NodePath("../Environment_Exterior")
+
+[node name="EnvironmentRealismOverrider" type="Node3D" parent="."]
+script = ExtResource("13_env_real")
+exterior_root_path = NodePath("../Environment_Exterior")
+burned_tree_path = NodePath("../Beat04_BurnedTree_Landmark")
+burned_bench_path = NodePath("../Beat05_BurnedBench_Final")
+broken_photo_path = NodePath("../Beat06_BrokenPhotoFrame_Final")

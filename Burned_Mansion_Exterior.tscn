@@ -1,0 +1,107 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/Mansion_Exterior_Burned_Flashback.glb" id="1_burned_glb"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/cloister_occlusion_control.gd" id="2_occlusion"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/windows/Window_Haveli_BrokenFrame.glb" id="3_win_haveli"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/windows/Window_BrokenFrame_DamagedTrim.glb" id="4_win_trim"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/windows/Window_Burned_CollapsedFrame.glb" id="5_win_collapsed"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/windows/Window_Shutters_WarpedCharred.glb" id="6_win_shutters"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/windows/Window_Grille_BentDamaged.glb" id="7_win_grille"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/glass_shard_polish.gd" id="8_glass_polish"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_WindowStone"]
+albedo_color = Color(0.32, 0.27, 0.23, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_WindowFireGlass"]
+albedo_color = Color(1, 0.56, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.45, 0.12, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_BurnedInteriorVoid"]
+albedo_color = Color(0.025, 0.022, 0.024, 1)
+roughness = 0.96
+
+[sub_resource type="BoxMesh" id="Mesh_WindowFrame"]
+material = SubResource("Mat_WindowStone")
+size = Vector3(0.24, 2.38, 1.84)
+
+[sub_resource type="BoxMesh" id="Mesh_WindowGlow"]
+material = SubResource("Mat_WindowFireGlass")
+size = Vector3(0.1, 1.92, 1.32)
+
+[sub_resource type="QuadMesh" id="Mesh_Void_Haveli"]
+material = SubResource("Mat_BurnedInteriorVoid")
+size = Vector2(1.42, 2.02)
+
+[sub_resource type="QuadMesh" id="Mesh_Void_DamagedTrim"]
+material = SubResource("Mat_BurnedInteriorVoid")
+size = Vector2(1.42, 1.86)
+
+[sub_resource type="QuadMesh" id="Mesh_Void_Collapsed"]
+material = SubResource("Mat_BurnedInteriorVoid")
+size = Vector2(1.24, 1.72)
+
+[node name="Burned_Mansion_Exterior" type="Node3D"]
+script = ExtResource("2_occlusion")
+hide_south_cloister_for_cinematic = true
+
+[node name="Mansion_Exterior_Burned_Flashback" parent="." instance=ExtResource("1_burned_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+
+[node name="Added_G09_EastWall_Windows" type="Node3D" parent="."]
+
+[node name="Win_G09_East_Added_1_Frame" type="MeshInstance3D" parent="Added_G09_EastWall_Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.72, 3.34, 13.0)
+mesh = SubResource("Mesh_WindowFrame")
+
+[node name="Win_G09_East_Added_1_FireGlass" type="MeshInstance3D" parent="Added_G09_EastWall_Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.64, 3.34, 13.0)
+mesh = SubResource("Mesh_WindowGlow")
+
+[node name="Win_G09_East_Added_2_Frame" type="MeshInstance3D" parent="Added_G09_EastWall_Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.72, 3.34, 17.8)
+mesh = SubResource("Mesh_WindowFrame")
+
+[node name="Win_G09_East_Added_2_FireGlass" type="MeshInstance3D" parent="Added_G09_EastWall_Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.64, 3.34, 17.8)
+mesh = SubResource("Mesh_WindowGlow")
+
+[node name="Damaged_Exterior_Windows" type="Node3D" parent="."]
+script = ExtResource("8_glass_polish")
+glass_albedo_tint = Color(0.84, 0.92, 1, 0.72)
+
+[node name="Win_G01_SouthE_BrokenHaveli" parent="Damaged_Exterior_Windows" instance=ExtResource("3_win_haveli")]
+position = Vector3(4.1, 2.02, 6.1)
+scale = Vector3(1.08, 1.08, 1)
+
+[node name="InteriorVoid" type="MeshInstance3D" parent="Damaged_Exterior_Windows/Win_G01_SouthE_BrokenHaveli"]
+position = Vector3(0, 1.12, -0.02)
+mesh = SubResource("Mesh_Void_Haveli")
+
+[node name="Win_G01_SouthW_DamagedTrim" parent="Damaged_Exterior_Windows" instance=ExtResource("4_win_trim")]
+position = Vector3(-4.1, 2.02, 6.1)
+scale = Vector3(1.03, 1.16, 1)
+
+[node name="InteriorVoid" type="MeshInstance3D" parent="Damaged_Exterior_Windows/Win_G01_SouthW_DamagedTrim"]
+position = Vector3(0, 1.04, -0.02)
+mesh = SubResource("Mesh_Void_DamagedTrim")
+
+[node name="Win_CourtyardEast_12_5_Collapsed" parent="Damaged_Exterior_Windows" instance=ExtResource("5_win_collapsed")]
+position = Vector3(6.82, 2.12, 12.5)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.12, 1.12, 1)
+
+[node name="InteriorVoid" type="MeshInstance3D" parent="Damaged_Exterior_Windows/Win_CourtyardEast_12_5_Collapsed"]
+position = Vector3(0, 0.96, 0.01)
+mesh = SubResource("Mesh_Void_Collapsed")
+
+[node name="Win_CourtyardEast_16_5_WarpedShutters" parent="Damaged_Exterior_Windows" instance=ExtResource("6_win_shutters")]
+position = Vector3(6.7, 2.22, 16.5)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.14, 1.14, 1)
+
+[node name="Win_StairTower_South_BentGrille" parent="Damaged_Exterior_Windows" instance=ExtResource("7_win_grille")]
+position = Vector3(-14.72, 2.68, 10.48)
+scale = Vector3(1.04, 1.16, 1)

@@ -1,0 +1,149 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_cobble_driveway.tres" id="1_cobble"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_courtyard_paving.tres" id="2_courtyard"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_wet_asphalt.tres" id="3_asphalt"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_boundary_stone.tres" id="4_stone"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_fountain_stone.tres" id="5_fountain_stone"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_StillPondWater"]
+transparency = 1
+albedo_color = Color(0.11, 0.17, 0.24, 0.86)
+metallic = 0.35
+metallic_specular = 0.95
+roughness = 0.06
+clearcoat_enabled = true
+clearcoat = 0.8
+clearcoat_roughness = 0.06
+
+[sub_resource type="PlaneMesh" id="Mesh_Driveway"]
+material = ExtResource("1_cobble")
+size = Vector2(6.14, 34.0)
+
+[sub_resource type="CylinderMesh" id="Mesh_TurnaroundApron"]
+material = ExtResource("1_cobble")
+top_radius = 11.5
+bottom_radius = 11.5
+height = 0.04
+radial_segments = 36
+
+[sub_resource type="PlaneMesh" id="Mesh_MainRoad"]
+material = ExtResource("3_asphalt")
+size = Vector2(290.0, 10.6)
+
+[sub_resource type="PlaneMesh" id="Mesh_CourtyardPattern"]
+material = ExtResource("2_courtyard")
+size = Vector2(24.0, 14.8)
+
+[sub_resource type="BoxMesh" id="Mesh_ForecourtStep1"]
+material = ExtResource("4_stone")
+size = Vector3(11.6, 0.24, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_ForecourtStep2"]
+material = ExtResource("4_stone")
+size = Vector3(11.2, 0.46, 1.55)
+
+[sub_resource type="BoxMesh" id="Mesh_ForecourtStep3"]
+material = ExtResource("4_stone")
+size = Vector3(10.8, 0.68, 0.95)
+
+[sub_resource type="BoxMesh" id="Mesh_ForecourtStep4"]
+material = ExtResource("4_stone")
+size = Vector3(10.4, 0.9, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_DrivewayCurb"]
+material = ExtResource("4_stone")
+size = Vector3(0.32, 0.05, 25.0)
+
+[sub_resource type="CylinderMesh" id="Mesh_PondBasinRim"]
+material = ExtResource("5_fountain_stone")
+top_radius = 4.35
+bottom_radius = 4.5
+height = 0.72
+radial_segments = 8
+
+[sub_resource type="TorusMesh" id="Mesh_PondBasinCoping"]
+material = ExtResource("5_fountain_stone")
+inner_radius = 3.8
+outer_radius = 4.48
+rings = 8
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_StillPondWater"]
+material = SubResource("Mat_StillPondWater")
+top_radius = 3.92
+bottom_radius = 3.92
+height = 0.04
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_FountainTier"]
+material = ExtResource("5_fountain_stone")
+top_radius = 1.65
+bottom_radius = 0.55
+height = 1.65
+radial_segments = 16
+
+[node name="Estate_Driveway_And_Road" type="Node3D"]
+
+[node name="EstateDriveway" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, 57.0)
+mesh = SubResource("Mesh_Driveway")
+
+[node name="DrivewayCurb_West" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 0.024, 57.8)
+cast_shadow = 0
+mesh = SubResource("Mesh_DrivewayCurb")
+
+[node name="DrivewayCurb_East" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.22, 0.024, 57.8)
+cast_shadow = 0
+mesh = SubResource("Mesh_DrivewayCurb")
+
+[node name="CircularTurnaroundApron" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 34.0)
+mesh = SubResource("Mesh_TurnaroundApron")
+
+[node name="MainCountryRoad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 75.5)
+mesh = SubResource("Mesh_MainRoad")
+
+[node name="Forecourt_Geometric_Sandstone_Paving" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.926, 18.8)
+mesh = SubResource("Mesh_CourtyardPattern")
+
+[node name="ForecourtApproachSteps" type="Node3D" parent="."]
+
+[node name="Step1_Lower" type="MeshInstance3D" parent="ForecourtApproachSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 27.9)
+mesh = SubResource("Mesh_ForecourtStep1")
+
+[node name="Step2_MidLow" type="MeshInstance3D" parent="ForecourtApproachSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 27.58)
+mesh = SubResource("Mesh_ForecourtStep2")
+
+[node name="Step3_MidHigh" type="MeshInstance3D" parent="ForecourtApproachSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 27.27)
+mesh = SubResource("Mesh_ForecourtStep3")
+
+[node name="Step4_Upper" type="MeshInstance3D" parent="ForecourtApproachSteps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 27.02)
+mesh = SubResource("Mesh_ForecourtStep4")
+
+[node name="Antique_Pond_Fountain_Dormant" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 34.0)
+
+[node name="OctagonalStoneBasin" type="MeshInstance3D" parent="Antique_Pond_Fountain_Dormant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+mesh = SubResource("Mesh_PondBasinRim")
+
+[node name="OctagonalBasinCopingRim" type="MeshInstance3D" parent="Antique_Pond_Fountain_Dormant"]
+transform = Transform3D(1, 0, 0, 0, 0.55, 0, 0, 0, 1, 0, 0.76, 0)
+mesh = SubResource("Mesh_PondBasinCoping")
+
+[node name="StillPondWater" type="MeshInstance3D" parent="Antique_Pond_Fountain_Dormant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("Mesh_StillPondWater")
+
+[node name="SculptedAntiqueCenterTier_OFF" type="MeshInstance3D" parent="Antique_Pond_Fountain_Dormant"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("Mesh_FountainTier")

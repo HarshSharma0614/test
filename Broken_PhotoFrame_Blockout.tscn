@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cutscenes/opening_cinematic/resources/TEMP_BLOCKOUT_Placeholder_Photo.png" id="1_photo_tex"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/glass/Glass_ShardCluster_Small.glb" id="2_glass_sm"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/glass_shard_polish.gd" id="3_glass_polish"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_BrokenFrameWood"]
+albedo_color = Color(0.14, 0.095, 0.068, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Mat_PhotoPaper"]
+albedo_texture = ExtResource("1_photo_tex")
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_CrackedGlassPane"]
+transparency = 1
+albedo_color = Color(0.84, 0.92, 1.0, 0.28)
+metallic = 0.15
+metallic_specular = 0.95
+roughness = 0.08
+
+[sub_resource type="BoxMesh" id="Mesh_FrameLongBar"]
+material = SubResource("Mat_BrokenFrameWood")
+size = Vector3(0.032, 0.022, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameShortBar"]
+material = SubResource("Mat_BrokenFrameWood")
+size = Vector3(0.28, 0.022, 0.032)
+
+[sub_resource type="BoxMesh" id="Mesh_FrameSplinter"]
+material = SubResource("Mat_BrokenFrameWood")
+size = Vector3(0.15, 0.018, 0.028)
+
+[sub_resource type="PlaneMesh" id="Mesh_PhotoSheet"]
+material = SubResource("Mat_PhotoPaper")
+size = Vector2(0.22, 0.28)
+
+[sub_resource type="PlaneMesh" id="Mesh_GlassOverlay"]
+material = SubResource("Mat_CrackedGlassPane")
+size = Vector2(0.16, 0.18)
+
+[node name="TEMP_BLOCKOUT_BrokenPhotoFrame" type="Node3D"]
+
+[node name="FrameBar_West" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.011, 0)
+mesh = SubResource("Mesh_FrameLongBar")
+
+[node name="FrameBar_EastCracked" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.974, 0, 0.225, 0, 1, 0, -0.225, 0, 0.974, 0.135, 0.011, 0.025)
+mesh = SubResource("Mesh_FrameLongBar")
+
+[node name="FrameBar_North" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.011, -0.165)
+mesh = SubResource("Mesh_FrameShortBar")
+
+[node name="FrameBar_SouthSplinter_A" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.985, 0, -0.174, 0, 1, 0, 0.174, 0, 0.985, -0.075, 0.009, 0.175)
+mesh = SubResource("Mesh_FrameSplinter")
+
+[node name="FrameBar_SouthSplinter_B" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.115, 0.009, 0.205)
+mesh = SubResource("Mesh_FrameSplinter")
+
+[node name="TEMP_PlaceholderPhotograph" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996, 0, 0.087, 0, 1, 0, -0.087, 0, 0.996, 0.005, 0.004, 0.008)
+mesh = SubResource("Mesh_PhotoSheet")
+
+[node name="CrackedGlassRemnant" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.966, 0, -0.258, 0, 1, 0, 0.258, 0, 0.966, -0.018, 0.009, -0.02)
+mesh = SubResource("Mesh_GlassOverlay")
+
+[node name="Reused_Approved_GlassShards" type="Node3D" parent="."]
+script = ExtResource("3_glass_polish")
+glass_albedo_tint = Color(0.86, 0.94, 1, 0.78)
+
+[node name="GlassShardCluster_PhotoLeft" parent="Reused_Approved_GlassShards" instance=ExtResource("2_glass_sm")]
+transform = Transform3D(0.28, 0, 0.1, 0, 0.28, 0, -0.1, 0, 0.28, -0.24, 0.002, 0.08)
+
+[node name="GlassShardCluster_PhotoRight" parent="Reused_Approved_GlassShards" instance=ExtResource("2_glass_sm")]
+transform = Transform3D(-0.22, 0, 0.16, 0, 0.25, 0, -0.16, 0, -0.22, 0.23, 0.002, -0.09)
+
+[node name="PhotoFrame_FocusLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.75, 0.25)
+light_color = Color(0.75, 0.84, 0.98, 1)
+light_energy = 0.95
+omni_range = 2.6
+omni_attenuation = 1.6

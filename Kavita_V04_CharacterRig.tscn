@@ -1,0 +1,21 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/character/v04/KAVITA_AURA_MainCharacter_FaceRefined_V04.glb" id="1_v04_main"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/character/v04/KAVITA_V04_SuitVariant.glb" id="2_v04_suit"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/kavita_v04_body_animator.gd" id="3_body_anim"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/kavita_v04_facial_controller.gd" id="4_face_ctrl"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/kavita_v04_material_realism.gd" id="5_mat_real"]
+
+[node name="Kavita_V04_CharacterRig" type="Node3D"]
+script = ExtResource("3_body_anim")
+
+[node name="FacialController" type="Node3D" parent="."]
+script = ExtResource("4_face_ctrl")
+
+[node name="V04_Present_Variant" parent="." instance=ExtResource("1_v04_main")]
+
+[node name="V04_Suit_Variant" parent="." instance=ExtResource("2_v04_suit")]
+visible = false
+
+[node name="MaterialRealism" type="Node3D" parent="."]
+script = ExtResource("5_mat_real")

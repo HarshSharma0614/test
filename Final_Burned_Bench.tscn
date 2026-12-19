@@ -1,0 +1,138 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_cinematic/models/final_props/Opening_Bench_Burned_Final.glb" id="1_bench_glb"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_cinematic/scripts/final_props_pbr_binder.gd" id="2_pbr"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/effects/mat_particle_fire.tres" id="3_mat_fire"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/effects/mat_particle_smoke.tres" id="4_mat_smoke"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/firelight_flicker.gd" id="5_flicker"]
+
+[sub_resource type="BoxShape3D" id="Shape_Seat"]
+size = Vector3(1.62, 0.08, 0.52)
+
+[sub_resource type="BoxShape3D" id="Shape_Back"]
+size = Vector3(1.60, 0.42, 0.07)
+
+[sub_resource type="BoxShape3D" id="Shape_FrameSide"]
+size = Vector3(0.08, 0.72, 0.54)
+
+[sub_resource type="Gradient" id="Grad_BenchFire"]
+offsets = PackedFloat32Array(0, 0.18, 0.6, 1)
+colors = PackedColorArray(1, 0.82, 0.36, 0, 1, 0.48, 0.09, 0.76, 0.92, 0.18, 0.02, 0.52, 0.32, 0.04, 0.01, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_BenchFire"]
+gradient = SubResource("Grad_BenchFire")
+width = 64
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_BenchFire"]
+emission_shape = 3
+emission_box_extents = Vector3(0.28, 0.12, 0.16)
+direction = Vector3(0, 1, 0)
+spread = 18.0
+initial_velocity_min = 1.15
+initial_velocity_max = 2.45
+gravity = Vector3(0, 0.95, 0)
+scale_min = 0.42
+scale_max = 0.86
+color_ramp = SubResource("GradTex_BenchFire")
+
+[sub_resource type="Gradient" id="Grad_BenchSmoke"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(0.02, 0.02, 0.022, 0, 0.03, 0.028, 0.032, 0.65, 0.04, 0.038, 0.042, 0.36, 0.05, 0.048, 0.052, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_BenchSmoke"]
+gradient = SubResource("Grad_BenchSmoke")
+width = 64
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_BenchSmoke"]
+emission_shape = 3
+emission_box_extents = Vector3(0.75, 0.2, 0.24)
+direction = Vector3(0.15, 1, -0.05)
+spread = 22.0
+initial_velocity_min = 1.1
+initial_velocity_max = 2.1
+gravity = Vector3(0.2, 0.45, 0)
+scale_min = 0.55
+scale_max = 1.15
+color_ramp = SubResource("GradTex_BenchSmoke")
+
+[sub_resource type="QuadMesh" id="Quad_BenchFire"]
+material = ExtResource("3_mat_fire")
+size = Vector2(0.78, 1.12)
+
+[sub_resource type="QuadMesh" id="Quad_BenchSmoke"]
+material = ExtResource("4_mat_smoke")
+size = Vector2(1.85, 1.85)
+
+[node name="Final_Burned_Bench" type="Node3D"]
+script = ExtResource("2_pbr")
+prop_type = 0
+
+[node name="Opening_Bench_Burned_Final" parent="." instance=ExtResource("1_bench_glb")]
+
+[node name="BenchCollision" type="StaticBody3D" parent="."]
+
+[node name="SeatCol" type="CollisionShape3D" parent="BenchCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.02)
+shape = SubResource("Shape_Seat")
+
+[node name="BackCol" type="CollisionShape3D" parent="BenchCollision"]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 0.66, -0.22)
+shape = SubResource("Shape_Back")
+
+[node name="SideCol_L" type="CollisionShape3D" parent="BenchCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.36, 0)
+shape = SubResource("Shape_FrameSide")
+
+[node name="SideCol_R" type="CollisionShape3D" parent="BenchCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.36, 0)
+shape = SubResource("Shape_FrameSide")
+
+[node name="BenchFire_VFX" type="Node3D" parent="."]
+
+[node name="Fire_BenchAnchor_Seat" type="GPUParticles3D" parent="BenchFire_VFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.46, 0.03)
+visible = false
+emitting = false
+amount = 46
+lifetime = 1.1
+process_material = SubResource("Proc_BenchFire")
+draw_pass_1 = SubResource("Quad_BenchFire")
+
+[node name="Fire_BenchAnchor_Left" type="GPUParticles3D" parent="BenchFire_VFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.54, -0.06)
+visible = false
+emitting = false
+amount = 34
+lifetime = 1.05
+process_material = SubResource("Proc_BenchFire")
+draw_pass_1 = SubResource("Quad_BenchFire")
+
+[node name="Fire_BenchAnchor_Right" type="GPUParticles3D" parent="BenchFire_VFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.68, -0.18)
+visible = false
+emitting = false
+amount = 34
+lifetime = 1.05
+process_material = SubResource("Proc_BenchFire")
+draw_pass_1 = SubResource("Quad_BenchFire")
+
+[node name="Smoke_BenchAnchor" type="GPUParticles3D" parent="BenchFire_VFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.12)
+visible = false
+emitting = false
+amount = 38
+lifetime = 3.2
+process_material = SubResource("Proc_BenchSmoke")
+draw_pass_1 = SubResource("Quad_BenchSmoke")
+
+[node name="FireLight_BenchFlame" type="OmniLight3D" parent="BenchFire_VFX"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.28, 0.42)
+visible = false
+light_color = Color(1, 0.56, 0.22, 1)
+light_energy = 4.4
+omni_range = 14.0
+omni_attenuation = 1.5
+script = ExtResource("5_flicker")
+base_energy = 4.4
+flicker_amplitude = 0.85
+phase_offset = 1.4

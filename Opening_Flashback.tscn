@@ -1,0 +1,61 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Burned_Mansion_Exterior.tscn" id="1_mansion"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Estate_Terrain.tscn" id="2_terrain"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Estate_Driveway_And_Road.tscn" id="3_road"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Estate_Trees_And_Vegetation.tscn" id="4_trees"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Estate_Boundary_And_Gate.tscn" id="5_gate"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/scenes/Burned_Debris_And_Fire.tscn" id="6_fire"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/opening_flashback_director.gd" id="7_director"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Night"]
+sky_top_color = Color(0.025, 0.04, 0.082, 1)
+sky_horizon_color = Color(0.11, 0.082, 0.088, 1)
+ground_bottom_color = Color(0.025, 0.03, 0.036, 1)
+ground_horizon_color = Color(0.085, 0.072, 0.078, 1)
+
+[sub_resource type="Sky" id="Sky_Night"]
+sky_material = SubResource("SkyMat_Night")
+
+[sub_resource type="Environment" id="Env_FlashbackNight"]
+background_mode = 2
+sky = SubResource("Sky_Night")
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.34, 0.5, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 2
+tonemap_exposure = 1.04
+fog_enabled = true
+fog_light_color = Color(0.09, 0.1, 0.14, 1)
+fog_density = 0.0038
+glow_enabled = true
+glow_intensity = 0.28
+glow_bloom = 0.1
+
+[node name="Opening_Flashback" type="Node3D"]
+script = ExtResource("7_director")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_FlashbackNight")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.841455, -0.335888, 0.423239, 0, 0.783232, 0.62173, -0.540328, -0.523158, 0.659055, -45, 62, -38)
+light_color = Color(0.68, 0.8, 1, 1)
+light_energy = 0.82
+shadow_enabled = true
+shadow_bias = 0.04
+
+[node name="CinematicCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.992784, 0.119917, 0, -0.119917, 0.992784, 0, 4.2, 72)
+fov = 42.0
+far = 450.0
+
+[node name="Kavita_Staging_Anchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.04, 31.5)
+
+[node name="Burned_Mansion_Exterior" parent="." instance=ExtResource("1_mansion")]
+[node name="Estate_Terrain" parent="." instance=ExtResource("2_terrain")]
+[node name="Estate_Driveway_And_Road" parent="." instance=ExtResource("3_road")]
+[node name="Estate_Trees_And_Vegetation" parent="." instance=ExtResource("4_trees")]
+[node name="Estate_Boundary_And_Gate" parent="." instance=ExtResource("5_gate")]
+[node name="Burned_Debris_And_Fire" parent="." instance=ExtResource("6_fire")]

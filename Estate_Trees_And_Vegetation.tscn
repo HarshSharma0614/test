@@ -1,0 +1,334 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/trees/Tree_IndianNeem_Mature_Tall.glb" id="1_neem"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/trees/Tree_AncestralBanyan_Twisted.glb" id="2_banyan"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/trees/Tree_PartiallyBurned_Scorched.glb" id="3_scorched"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/trees/Tree_Dead_CharredSnag.glb" id="4_snag"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/vegetation/Veg_OvergrownBush_Cluster.glb" id="5_bush"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/vegetation/Veg_WildGrass_Patch.glb" id="6_grass"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/vegetation/Veg_Wallside_WeedsAndFerns.glb" id="7_ferns"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/vegetation/Veg_DeadBrush_And_FallenLeaves.glb" id="8_brush"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/props/Ground_BrokenStonePaving_Cluster.glb" id="9_paving"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/props/Ground_FallenBranches_And_StoneDebris.glb" id="10_branches"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/props/Ground_WeatheredOutdoorProps_UrnAndBench.glb" id="11_bench"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/debris_ground_blend.gd" id="12_debris_blend"]
+
+[sub_resource type="CylinderShape3D" id="Shape_Trunk_Medium"]
+height = 4.5
+radius = 0.45
+
+[sub_resource type="CylinderShape3D" id="Shape_Trunk_Wide"]
+height = 4.5
+radius = 0.72
+
+[sub_resource type="BoxShape3D" id="Shape_Bench"]
+size = Vector3(1.9, 0.85, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_Urn"]
+size = Vector3(0.85, 0.7, 0.85)
+
+[node name="Estate_Trees_And_Vegetation" type="Node3D"]
+
+[node name="Trees_Heritage_And_Burned" type="Node3D" parent="."]
+
+[node name="Banyan_WestDriveway" parent="Trees_Heritage_And_Burned" instance=ExtResource("2_banyan")]
+position = Vector3(-40.5, 0, 41)
+rotation_degrees = Vector3(0, 34, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Banyan_WestDriveway"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Banyan_WestDriveway/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Wide")
+
+[node name="Banyan_EastDriveway" parent="Trees_Heritage_And_Burned" instance=ExtResource("2_banyan")]
+position = Vector3(31.5, 0, 42.5)
+rotation_degrees = Vector3(0, -158, 0)
+scale = Vector3(1.06, 1.02, 1.06)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Banyan_EastDriveway"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Banyan_EastDriveway/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Wide")
+
+[node name="Neem_WestDriveway" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(-29.5, 0, 54.0)
+rotation_degrees = Vector3(0, 62, 0)
+scale = Vector3(1.16, 1.18, 1.16)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Neem_WestDriveway"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Neem_WestDriveway/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="Neem_EastDriveway" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(18.2, 0, 56.5)
+rotation_degrees = Vector3(0, -112, 0)
+scale = Vector3(0.88, 0.9, 0.88)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Neem_EastDriveway"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Neem_EastDriveway/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="Neem_WestFlank" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(-45, 0, 8)
+rotation_degrees = Vector3(0, 112, 0)
+scale = Vector3(1.12, 1.12, 1.12)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Neem_WestFlank"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Neem_WestFlank/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="Neem_EastFlank" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(45, 0, -4)
+rotation_degrees = Vector3(0, -28, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Neem_EastFlank"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Neem_EastFlank/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="Neem_RearWest" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(-28, 0, -38)
+rotation_degrees = Vector3(0, 15, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="Neem_RearCenter" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(0, 0, -42)
+rotation_degrees = Vector3(0, 84, 0)
+scale = Vector3(1.18, 1.18, 1.18)
+
+[node name="Neem_RearEast" parent="Trees_Heritage_And_Burned" instance=ExtResource("1_neem")]
+position = Vector3(26, 0, -38)
+rotation_degrees = Vector3(0, -142, 0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="Scorched_WestWing" parent="Trees_Heritage_And_Burned" instance=ExtResource("3_scorched")]
+position = Vector3(-36.5, 0, 23)
+rotation_degrees = Vector3(0, 128, 0)
+scale = Vector3(0.94, 0.96, 0.94)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Scorched_WestWing"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Scorched_WestWing/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="Scorched_EastWing" parent="Trees_Heritage_And_Burned" instance=ExtResource("3_scorched")]
+position = Vector3(41.5, 0, 15.5)
+rotation_degrees = Vector3(0, -104, 0)
+scale = Vector3(1.04, 1.06, 1.04)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/Scorched_EastWing"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/Scorched_EastWing/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="DeadSnag_WestForecourtFlank" parent="Trees_Heritage_And_Burned" instance=ExtResource("4_snag")]
+position = Vector3(-33.5, 0, 31.5)
+rotation_degrees = Vector3(0, 56, 0)
+scale = Vector3(0.88, 0.9, 0.88)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/DeadSnag_WestForecourtFlank"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/DeadSnag_WestForecourtFlank/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="DeadSnag_EastConservatoryFlank" parent="Trees_Heritage_And_Burned" instance=ExtResource("4_snag")]
+position = Vector3(36.5, 0, 8.5)
+rotation_degrees = Vector3(0, -52, 0)
+scale = Vector3(0.98, 1.02, 0.98)
+
+[node name="Col" type="StaticBody3D" parent="Trees_Heritage_And_Burned/DeadSnag_EastConservatoryFlank"]
+
+[node name="Shape" type="CollisionShape3D" parent="Trees_Heritage_And_Burned/DeadSnag_EastConservatoryFlank/Col"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Shape_Trunk_Medium")
+
+[node name="Bushes_And_Hedges" type="Node3D" parent="."]
+
+[node name="Bush_GateWest" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(-6.4, 0, 60.2)
+rotation_degrees = Vector3(0, 24, 0)
+scale = Vector3(1.12, 1.08, 1.1)
+
+[node name="Bush_GateEast" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(7.6, 0, 59.8)
+rotation_degrees = Vector3(0, -88, 0)
+scale = Vector3(0.84, 0.82, 0.86)
+
+[node name="Bush_SouthWallWest" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(-16.2, 0, 60.4)
+rotation_degrees = Vector3(0, 142, 0)
+scale = Vector3(1.22, 1.12, 1.18)
+
+[node name="Bush_SouthWallEast" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(12.8, 0, 60.1)
+rotation_degrees = Vector3(0, -18, 0)
+scale = Vector3(0.96, 0.92, 0.98)
+
+[node name="Bush_TurnaroundWest" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(-14.6, 0, 32.0)
+rotation_degrees = Vector3(0, 64, 0)
+scale = Vector3(0.88, 0.84, 0.9)
+
+[node name="Bush_TurnaroundEast" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(13.2, 0, 36.2)
+rotation_degrees = Vector3(0, -124, 0)
+scale = Vector3(1.06, 1.02, 1.04)
+
+[node name="Bush_BanyanWestBase" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(-23.2, 0, 39.2)
+rotation_degrees = Vector3(0, 210, 0)
+scale = Vector3(0.9, 0.88, 0.9)
+
+[node name="Bush_BanyanEastBase" parent="Bushes_And_Hedges" instance=ExtResource("5_bush")]
+position = Vector3(26.5, 0, 46.8)
+rotation_degrees = Vector3(0, 88, 0)
+scale = Vector3(0.92, 0.9, 0.92)
+
+[node name="Wallside_Ferns_And_Weeds" type="Node3D" parent="."]
+
+[node name="Ferns_SouthWallWest_01" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(-9.5, 0, 61.1)
+
+[node name="Ferns_SouthWallWest_02" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(-21.5, 0, 61.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Ferns_SouthWallEast_01" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(9.8, 0, 61.1)
+
+[node name="Ferns_SouthWallEast_02" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(22.0, 0, 61.1)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Ferns_ForecourtBase_West" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(-16.5, 0, 27.3)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Ferns_ConservatorySouthBase" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(13.5, 0, 26.2)
+rotation_degrees = Vector3(0, -6, 0)
+
+[node name="Ferns_WestPlinth" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(-31.8, 0, 16.0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Ferns_EastPlinth" parent="Wallside_Ferns_And_Weeds" instance=ExtResource("7_ferns")]
+position = Vector3(27.5, 0, 15.0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Wild_Grass_And_Brush" type="Node3D" parent="."]
+
+[node name="Grass_DrivewayWest_01" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(-5.2, 0, 56.0)
+rotation_degrees = Vector3(0, 24, 0)
+
+[node name="Grass_DrivewayWest_02" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(-5.8, 0, 48.0)
+rotation_degrees = Vector3(0, 110, 0)
+
+[node name="Grass_DrivewayEast_01" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(5.2, 0, 56.5)
+rotation_degrees = Vector3(0, -42, 0)
+
+[node name="Grass_DrivewayEast_02" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(5.8, 0, 48.5)
+rotation_degrees = Vector3(0, 68, 0)
+
+[node name="Grass_Turnaround_SW" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(-11.8, 0, 39.5)
+rotation_degrees = Vector3(0, 145, 0)
+
+[node name="Grass_Turnaround_SE" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(11.8, 0, 39.5)
+rotation_degrees = Vector3(0, -135, 0)
+
+[node name="Grass_Roadside_West" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(-11.0, 0, 69.0)
+rotation_degrees = Vector3(0, 32, 0)
+
+[node name="Grass_Roadside_East" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(11.0, 0, 69.0)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="Grass_WestLawn_01" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(-22.0, 0, 44.0)
+rotation_degrees = Vector3(0, 77, 0)
+
+[node name="Grass_EastLawn_01" parent="Wild_Grass_And_Brush" instance=ExtResource("6_grass")]
+position = Vector3(22.0, 0, 40.0)
+rotation_degrees = Vector3(0, -88, 0)
+
+[node name="DeadBrush_BanyanWest" parent="Wild_Grass_And_Brush" instance=ExtResource("8_brush")]
+position = Vector3(-26.5, 0, 38.5)
+rotation_degrees = Vector3(0, 36, 0)
+
+[node name="DeadBrush_BanyanEast" parent="Wild_Grass_And_Brush" instance=ExtResource("8_brush")]
+position = Vector3(27.5, 0, 42.0)
+rotation_degrees = Vector3(0, -94, 0)
+
+[node name="DeadBrush_SnagWest" parent="Wild_Grass_And_Brush" instance=ExtResource("8_brush")]
+position = Vector3(-31.5, 0, 28.5)
+rotation_degrees = Vector3(0, 142, 0)
+
+[node name="DeadBrush_SnagEast" parent="Wild_Grass_And_Brush" instance=ExtResource("8_brush")]
+position = Vector3(32.5, 0, 22.5)
+rotation_degrees = Vector3(0, -52, 0)
+
+[node name="DeadBrush_GateCornerWest" parent="Wild_Grass_And_Brush" instance=ExtResource("8_brush")]
+position = Vector3(-10.5, 0, 58.2)
+rotation_degrees = Vector3(0, 18, 0)
+
+[node name="DeadBrush_GateCornerEast" parent="Wild_Grass_And_Brush" instance=ExtResource("8_brush")]
+position = Vector3(10.5, 0, 58.2)
+rotation_degrees = Vector3(0, -64, 0)
+
+[node name="Supplementary_Ground_Props" type="Node3D" parent="."]
+script = ExtResource("12_debris_blend")
+
+[node name="Garden_Bench_And_Urn_West" parent="Supplementary_Ground_Props" instance=ExtResource("11_bench")]
+position = Vector3(-14.5, 0, 35.5)
+rotation_degrees = Vector3(0, 72, 0)
+
+[node name="Col" type="StaticBody3D" parent="Supplementary_Ground_Props/Garden_Bench_And_Urn_West"]
+
+[node name="BenchShape" type="CollisionShape3D" parent="Supplementary_Ground_Props/Garden_Bench_And_Urn_West/Col"]
+position = Vector3(-0.3, 0.42, 0.1)
+shape = SubResource("Shape_Bench")
+
+[node name="UrnShape" type="CollisionShape3D" parent="Supplementary_Ground_Props/Garden_Bench_And_Urn_West/Col"]
+position = Vector3(1.15, 0.35, -0.1)
+shape = SubResource("Shape_Urn")
+
+[node name="FallenBranches_WestDriveway" parent="Supplementary_Ground_Props" instance=ExtResource("10_branches")]
+position = Vector3(-17.8, 0, 56.5)
+rotation_degrees = Vector3(0, 28, 0)
+
+[node name="FallenBranches_EastDriveway" parent="Supplementary_Ground_Props" instance=ExtResource("10_branches")]
+position = Vector3(17.2, 0, 55.2)
+rotation_degrees = Vector3(0, -118, 0)
+
+[node name="FallenBranches_WestLawn" parent="Supplementary_Ground_Props" instance=ExtResource("10_branches")]
+position = Vector3(-28.8, 0, 27.8)
+rotation_degrees = Vector3(0, 64, 0)
+
+[node name="BrokenStonePaving_TurnaroundWest" parent="Supplementary_Ground_Props" instance=ExtResource("9_paving")]
+position = Vector3(-11.4, 0.01, 29.2)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="BrokenStonePaving_TurnaroundEast" parent="Supplementary_Ground_Props" instance=ExtResource("9_paving")]
+position = Vector3(11.8, 0.01, 38.2)
+rotation_degrees = Vector3(0, -145, 0)

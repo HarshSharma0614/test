@@ -1,0 +1,485 @@
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/firelight_flicker.gd" id="1_flicker"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/effects/mat_particle_fire.tres" id="2_mat_fire"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/effects/mat_particle_smoke.tres" id="3_mat_smoke"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/effects/mat_particle_ember.tres" id="4_mat_ember"]
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/effects/mat_particle_ash.tres" id="5_mat_ash"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/FireProp_CharredBeams_And_TimberDebris.glb" id="6_beams"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/FireProp_BrokenRoofTiles_Scatter.glb" id="7_tiles"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/FireProp_CrackedMasonry_And_AshRubble.glb" id="8_rubble"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/glass/Glass_ShardCluster_Small.glb" id="9_glass_sm"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/glass/Glass_ShardCluster_Medium.glb" id="10_glass_md"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/glass/Glass_ShardCluster_Large.glb" id="11_glass_lg"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/glass/Glass_Scatter_BelowWindow.glb" id="12_glass_win"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/glass/Glass_Mixed_WithAshAndDebris.glb" id="13_glass_ash"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/furniture/FurnFrag_CharredChair_Fragments.glb" id="14_furn_chair"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/furniture/FurnFrag_CollapsedTable_Fragments.glb" id="15_furn_table"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/furniture/FurnFrag_BurnedCabinet_DrawerFragments.glb" id="16_furn_cabinet"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/furniture/FurnFrag_CarvedWooden_Panels.glb" id="17_furn_panels"]
+[ext_resource type="PackedScene" path="res://assets/cutscenes/opening_flashback/models/damage/furniture/FurnFrag_BurntDebris_Cluster.glb" id="18_furn_debris"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/glass_shard_polish.gd" id="19_glass_polish"]
+[ext_resource type="Script" path="res://assets/cutscenes/opening_flashback/scripts/debris_ground_blend.gd" id="20_debris_blend"]
+
+[sub_resource type="Gradient" id="Grad_Fire"]
+offsets = PackedFloat32Array(0, 0.16, 0.55, 1)
+colors = PackedColorArray(1, 0.78, 0.34, 0, 1, 0.46, 0.08, 0.55, 0.88, 0.18, 0.02, 0.38, 0.3, 0.04, 0.01, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_Fire"]
+gradient = SubResource("Grad_Fire")
+width = 128
+
+[sub_resource type="Curve" id="Curve_FireScale"]
+_data = [Vector2(0, 0.55), 0.0, 1.3, 0, 0, Vector2(0.38, 1.05), 0.0, 0.0, 0, 0, Vector2(1, 0.25), -1.1, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTex_FireScale"]
+curve = SubResource("Curve_FireScale")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_Fire"]
+emission_shape = 3
+emission_box_extents = Vector3(0.95, 0.28, 0.75)
+direction = Vector3(0, 1, 0)
+spread = 16.0
+initial_velocity_min = 1.9
+initial_velocity_max = 4.2
+gravity = Vector3(0, 1.1, 0)
+scale_min = 0.7
+scale_max = 1.3
+scale_curve = SubResource("CurveTex_FireScale")
+color_ramp = SubResource("GradTex_Fire")
+turbulence_enabled = true
+turbulence_noise_strength = 0.45
+turbulence_noise_scale = 2.8
+
+[sub_resource type="Gradient" id="Grad_Smoke"]
+offsets = PackedFloat32Array(0, 0.18, 0.65, 1)
+colors = PackedColorArray(0.015, 0.014, 0.016, 0, 0.025, 0.023, 0.027, 0.62, 0.032, 0.03, 0.036, 0.36, 0.04, 0.038, 0.044, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_Smoke"]
+gradient = SubResource("Grad_Smoke")
+width = 128
+
+[sub_resource type="Curve" id="Curve_SmokeScale"]
+_data = [Vector2(0, 0.65), 0.0, 1.1, 0, 0, Vector2(1, 2.3), 0.7, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTex_SmokeScale"]
+curve = SubResource("Curve_SmokeScale")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_Smoke"]
+emission_shape = 3
+emission_box_extents = Vector3(1.6, 0.45, 1.2)
+direction = Vector3(0.24, 1, -0.06)
+spread = 24.0
+initial_velocity_min = 1.7
+initial_velocity_max = 3.2
+gravity = Vector3(0.32, 0.6, -0.16)
+scale_min = 1.05
+scale_max = 1.95
+scale_curve = SubResource("CurveTex_SmokeScale")
+color_ramp = SubResource("GradTex_Smoke")
+turbulence_enabled = true
+turbulence_noise_strength = 0.65
+turbulence_noise_scale = 2.2
+
+[sub_resource type="Gradient" id="Grad_Embers"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 0.68, 0.22, 0, 1, 0.56, 0.14, 1, 1, 0.38, 0.08, 0.85, 0.9, 0.22, 0.04, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_Embers"]
+gradient = SubResource("Grad_Embers")
+width = 64
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_Embers"]
+emission_shape = 3
+emission_box_extents = Vector3(28, 8, 22)
+direction = Vector3(0.2, 1, 0.12)
+spread = 35.0
+initial_velocity_min = 1.4
+initial_velocity_max = 3.8
+gravity = Vector3(0.25, 0.4, 0.1)
+scale_min = 0.65
+scale_max = 1.45
+color_ramp = SubResource("GradTex_Embers")
+
+[sub_resource type="Gradient" id="Grad_Ash"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(0.5, 0.49, 0.52, 0, 0.56, 0.54, 0.57, 0.5, 0.42, 0.41, 0.44, 0.38, 0.32, 0.31, 0.34, 0)
+
+[sub_resource type="GradientTexture1D" id="GradTex_Ash"]
+gradient = SubResource("Grad_Ash")
+width = 64
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_Ash"]
+emission_shape = 3
+emission_box_extents = Vector3(34, 10, 34)
+direction = Vector3(0.18, -1, 0.14)
+spread = 28.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+gravity = Vector3(0.12, -0.45, 0.08)
+scale_min = 0.6
+scale_max = 1.3
+color_ramp = SubResource("GradTex_Ash")
+
+[sub_resource type="QuadMesh" id="Quad_Fire"]
+material = ExtResource("2_mat_fire")
+size = Vector2(1.55, 2.15)
+
+[sub_resource type="QuadMesh" id="Quad_Smoke"]
+material = ExtResource("3_mat_smoke")
+size = Vector2(4.4, 4.4)
+
+[sub_resource type="QuadMesh" id="Quad_Ember"]
+material = ExtResource("4_mat_ember")
+size = Vector2(0.18, 0.18)
+
+[sub_resource type="QuadMesh" id="Quad_Ash"]
+material = ExtResource("5_mat_ash")
+size = Vector2(0.12, 0.12)
+
+[sub_resource type="BoxShape3D" id="Shape_BeamsObstacle"]
+size = Vector3(4.1, 0.65, 2.4)
+
+[sub_resource type="BoxShape3D" id="Shape_RubbleObstacle"]
+size = Vector3(3.0, 0.8, 2.4)
+
+[sub_resource type="BoxShape3D" id="Shape_ChairObstacle"]
+size = Vector3(1.2, 0.9, 0.75)
+
+[sub_resource type="BoxShape3D" id="Shape_TableObstacle"]
+size = Vector3(1.9, 0.75, 1.15)
+
+[sub_resource type="BoxShape3D" id="Shape_CabinetObstacle"]
+size = Vector3(1.4, 0.85, 1.1)
+
+[node name="Burned_Debris_And_Fire" type="Node3D"]
+
+[node name="Fire_PorchRoof_West" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 4.85, 6.2)
+amount = 44
+lifetime = 1.35
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_PorchRoof_East" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 4.85, 6.4)
+amount = 46
+lifetime = 1.35
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_AtriumClerestorySill" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 6.8, 3.8)
+amount = 54
+lifetime = 1.45
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_CentralGableRoof" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 14.3, 1.4)
+amount = 82
+lifetime = 1.65
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_WestWingWindowsAndRoof" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 12.8, 2.2)
+amount = 70
+lifetime = 1.6
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_EastWingRoofBreach" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 12.5, -3.6)
+amount = 70
+lifetime = 1.6
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_ConservatoryInferno" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 2.1, 15.2)
+amount = 82
+lifetime = 1.7
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Fire_ConservatoryRoofBreach" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 5.2, 16.5)
+amount = 52
+lifetime = 1.5
+process_material = SubResource("Proc_Fire")
+draw_pass_1 = SubResource("Quad_Fire")
+
+[node name="Smoke_CentralPlume" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 14.2, 0.8)
+amount = 56
+lifetime = 5.8
+process_material = SubResource("Proc_Smoke")
+draw_pass_1 = SubResource("Quad_Smoke")
+
+[node name="Smoke_ConservatoryPlume" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 6.4, 15.2)
+amount = 54
+lifetime = 5.5
+process_material = SubResource("Proc_Smoke")
+draw_pass_1 = SubResource("Quad_Smoke")
+
+[node name="Smoke_WestWingPlume" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 12.8, 2.2)
+amount = 44
+lifetime = 5.2
+process_material = SubResource("Proc_Smoke")
+draw_pass_1 = SubResource("Quad_Smoke")
+
+[node name="Smoke_EastWingPlume" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 12.5, -3.6)
+amount = 44
+lifetime = 5.2
+process_material = SubResource("Proc_Smoke")
+draw_pass_1 = SubResource("Quad_Smoke")
+
+[node name="Embers_EstateWide" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 6.5, 10.0)
+amount = 200
+lifetime = 4.5
+process_material = SubResource("Proc_Embers")
+draw_pass_1 = SubResource("Quad_Ember")
+
+[node name="Ash_EstateDrift" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 11.5, 18.0)
+amount = 160
+lifetime = 6.0
+process_material = SubResource("Proc_Ash")
+draw_pass_1 = SubResource("Quad_Ash")
+
+[node name="FireLight_InteriorAtrium" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 7.6, 2.5)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 3.8
+omni_range = 28.0
+omni_attenuation = 1.55
+script = ExtResource("1_flicker")
+base_energy = 3.8
+flicker_amplitude = 0.65
+phase_offset = 0.0
+
+[node name="FireLight_FrontPorch" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 5.8, 8.2)
+light_color = Color(1, 0.64, 0.34, 1)
+light_energy = 3.6
+omni_range = 25.0
+omni_attenuation = 1.55
+script = ExtResource("1_flicker")
+base_energy = 3.6
+flicker_amplitude = 0.55
+phase_offset = 0.9
+
+[node name="FireLight_Conservatory" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 5.4, 16.5)
+light_color = Color(1, 0.56, 0.26, 1)
+light_energy = 3.6
+omni_range = 26.0
+omni_attenuation = 1.55
+script = ExtResource("1_flicker")
+base_energy = 3.6
+flicker_amplitude = 0.6
+phase_offset = 1.9
+
+[node name="FireLight_WestWingInterior" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.0, 7.8, 6.2)
+light_color = Color(1, 0.58, 0.28, 1)
+light_energy = 2.9
+omni_range = 22.0
+omni_attenuation = 1.6
+script = ExtResource("1_flicker")
+base_energy = 2.9
+flicker_amplitude = 0.5
+phase_offset = 3.2
+
+[node name="FireLight_EastWingInterior" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 8.4, -1.5)
+light_color = Color(1, 0.58, 0.28, 1)
+light_energy = 2.8
+omni_range = 22.0
+omni_attenuation = 1.6
+script = ExtResource("1_flicker")
+base_energy = 2.8
+flicker_amplitude = 0.5
+phase_offset = 4.6
+
+[node name="Physical_Burned_Debris" type="Node3D" parent="."]
+script = ExtResource("20_debris_blend")
+
+[node name="CharredBeams_EastForecourt" parent="Physical_Burned_Debris" instance=ExtResource("6_beams")]
+position = Vector3(5.2, 0.905, 16.0)
+rotation_degrees = Vector3(0, 38, 0)
+
+[node name="Col" type="StaticBody3D" parent="Physical_Burned_Debris/CharredBeams_EastForecourt"]
+
+[node name="Shape" type="CollisionShape3D" parent="Physical_Burned_Debris/CharredBeams_EastForecourt/Col"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("Shape_BeamsObstacle")
+
+[node name="CharredBeams_WestForecourt" parent="Physical_Burned_Debris" instance=ExtResource("6_beams")]
+position = Vector3(-13.8, 0.92, 13.8)
+rotation_degrees = Vector3(0, -48, 0)
+
+[node name="Col" type="StaticBody3D" parent="Physical_Burned_Debris/CharredBeams_WestForecourt"]
+
+[node name="Shape" type="CollisionShape3D" parent="Physical_Burned_Debris/CharredBeams_WestForecourt/Col"]
+position = Vector3(0, 0.3, 0)
+shape = SubResource("Shape_BeamsObstacle")
+
+[node name="CharredBeams_EastWingGround" parent="Physical_Burned_Debris" instance=ExtResource("6_beams")]
+position = Vector3(29.0, 0.0, 11.5)
+rotation_degrees = Vector3(0, 74, 0)
+
+[node name="BrokenRoofTiles_WestPorchEaves" parent="Physical_Burned_Debris" instance=ExtResource("7_tiles")]
+position = Vector3(-6.2, 0.92, 11.4)
+rotation_degrees = Vector3(0, 18, 0)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="BrokenRoofTiles_EastForecourt" parent="Physical_Burned_Debris" instance=ExtResource("7_tiles")]
+position = Vector3(5.8, 0.92, 19.6)
+rotation_degrees = Vector3(0, -64, 0)
+scale = Vector3(1.08, 1.0, 1.04)
+
+[node name="BrokenRoofTiles_ConservatorySE" parent="Physical_Burned_Debris" instance=ExtResource("7_tiles")]
+position = Vector3(22.2, -0.015, 27.1)
+rotation_degrees = Vector3(0, 42, 0)
+scale = Vector3(0.92, 0.95, 1.05)
+
+[node name="BrokenRoofTiles_WestWingEaves" parent="Physical_Burned_Debris" instance=ExtResource("7_tiles")]
+position = Vector3(-24.8, -0.015, 23.6)
+rotation_degrees = Vector3(0, -25, 0)
+scale = Vector3(1.06, 1.0, 0.96)
+
+[node name="CrackedMasonry_WestForecourt" parent="Physical_Burned_Debris" instance=ExtResource("8_rubble")]
+position = Vector3(-14.8, 0.905, 22.0)
+rotation_degrees = Vector3(0, 25, 0)
+scale = Vector3(0.95, 0.92, 0.98)
+
+[node name="Col" type="StaticBody3D" parent="Physical_Burned_Debris/CrackedMasonry_WestForecourt"]
+
+[node name="Shape" type="CollisionShape3D" parent="Physical_Burned_Debris/CrackedMasonry_WestForecourt/Col"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Shape_RubbleObstacle")
+
+[node name="CrackedMasonry_ConservatorySouth" parent="Physical_Burned_Debris" instance=ExtResource("8_rubble")]
+position = Vector3(16.0, -0.015, 27.2)
+rotation_degrees = Vector3(0, -38, 0)
+scale = Vector3(1.06, 1.04, 1.0)
+
+[node name="Col" type="StaticBody3D" parent="Physical_Burned_Debris/CrackedMasonry_ConservatorySouth"]
+
+[node name="Shape" type="CollisionShape3D" parent="Physical_Burned_Debris/CrackedMasonry_ConservatorySouth/Col"]
+position = Vector3(0, 0.35, 0)
+shape = SubResource("Shape_RubbleObstacle")
+
+[node name="CrackedMasonry_EastConservatory" parent="Physical_Burned_Debris" instance=ExtResource("8_rubble")]
+position = Vector3(29.4, 0.0, 20.2)
+rotation_degrees = Vector3(0, 96, 0)
+scale = Vector3(0.9, 0.94, 0.92)
+
+[node name="Shattered_Glass_Clusters" type="Node3D" parent="."]
+script = ExtResource("19_glass_polish")
+
+[node name="GlassScatter_CourtyardEast_12_5" parent="Shattered_Glass_Clusters" instance=ExtResource("12_glass_win")]
+position = Vector3(6.7, 0.928, 12.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="GlassScatter_StairTower_South" parent="Shattered_Glass_Clusters" instance=ExtResource("12_glass_win")]
+position = Vector3(-14.72, 0.928, 10.52)
+
+[node name="GlassScatter_PorchEastWin" parent="Shattered_Glass_Clusters" instance=ExtResource("12_glass_win")]
+position = Vector3(4.1, 1.165, 6.28)
+
+[node name="GlassSmall_PorchWestWin" parent="Shattered_Glass_Clusters" instance=ExtResource("9_glass_sm")]
+position = Vector3(-3.75, 1.165, 6.68)
+rotation_degrees = Vector3(0, 22, 0)
+
+[node name="GlassSmall_PorchWestEdge" parent="Shattered_Glass_Clusters" instance=ExtResource("9_glass_sm")]
+position = Vector3(-2.85, 0.928, 10.95)
+rotation_degrees = Vector3(0, -40, 0)
+
+[node name="GlassSmall_CourtyardEast_16_5" parent="Shattered_Glass_Clusters" instance=ExtResource("9_glass_sm")]
+position = Vector3(6.2, 0.928, 16.5)
+rotation_degrees = Vector3(0, 85, 0)
+
+[node name="GlassMedium_ConservatorySE" parent="Shattered_Glass_Clusters" instance=ExtResource("10_glass_md")]
+position = Vector3(24.5, 0.01, 25.8)
+rotation_degrees = Vector3(0, 18, 0)
+
+[node name="GlassMedium_G09South" parent="Shattered_Glass_Clusters" instance=ExtResource("10_glass_md")]
+position = Vector3(-23.6, 0.01, 23.1)
+rotation_degrees = Vector3(0, -32, 0)
+
+[node name="GlassMedium_EastForecourt" parent="Shattered_Glass_Clusters" instance=ExtResource("10_glass_md")]
+position = Vector3(4.2, 0.928, 16.2)
+rotation_degrees = Vector3(0, 54, 0)
+
+[node name="GlassLarge_ConservatoryEast" parent="Shattered_Glass_Clusters" instance=ExtResource("11_glass_lg")]
+position = Vector3(28.0, 0.01, 16.2)
+rotation_degrees = Vector3(0, -15, 0)
+
+[node name="GlassLarge_WestForecourt" parent="Shattered_Glass_Clusters" instance=ExtResource("11_glass_lg")]
+position = Vector3(-12.4, 0.928, 16.8)
+rotation_degrees = Vector3(0, 42, 0)
+
+[node name="GlassAsh_ConservatorySouth" parent="Shattered_Glass_Clusters" instance=ExtResource("13_glass_ash")]
+position = Vector3(19.5, 0.01, 26.8)
+rotation_degrees = Vector3(0, 25, 0)
+
+[node name="GlassAsh_WestForecourt" parent="Shattered_Glass_Clusters" instance=ExtResource("13_glass_ash")]
+position = Vector3(-11.2, 0.928, 12.6)
+rotation_degrees = Vector3(0, -60, 0)
+
+[node name="GlassAsh_EastForecourt" parent="Shattered_Glass_Clusters" instance=ExtResource("13_glass_ash")]
+position = Vector3(5.1, 0.928, 10.9)
+rotation_degrees = Vector3(0, 12, 0)
+
+[node name="Burned_Furniture_Fragments" type="Node3D" parent="."]
+
+[node name="Furn_CharredChair_EastForecourt" parent="Burned_Furniture_Fragments" instance=ExtResource("14_furn_chair")]
+position = Vector3(-6.5, 0.925, 17.6)
+rotation_degrees = Vector3(0, -132, 0)
+
+[node name="Col" type="StaticBody3D" parent="Burned_Furniture_Fragments/Furn_CharredChair_EastForecourt"]
+
+[node name="Shape" type="CollisionShape3D" parent="Burned_Furniture_Fragments/Furn_CharredChair_EastForecourt/Col"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("Shape_ChairObstacle")
+
+[node name="Furn_CollapsedTable_WestForecourt" parent="Burned_Furniture_Fragments" instance=ExtResource("15_furn_table")]
+position = Vector3(-9.2, 0.925, 16.2)
+rotation_degrees = Vector3(0, 48, 0)
+
+[node name="Col" type="StaticBody3D" parent="Burned_Furniture_Fragments/Furn_CollapsedTable_WestForecourt"]
+
+[node name="Shape" type="CollisionShape3D" parent="Burned_Furniture_Fragments/Furn_CollapsedTable_WestForecourt/Col"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("Shape_TableObstacle")
+
+[node name="Furn_BurnedCabinet_EastConservatory" parent="Burned_Furniture_Fragments" instance=ExtResource("16_furn_cabinet")]
+position = Vector3(25.4, 0.0, 26.2)
+rotation_degrees = Vector3(0, -18, 0)
+
+[node name="Col" type="StaticBody3D" parent="Burned_Furniture_Fragments/Furn_BurnedCabinet_EastConservatory"]
+
+[node name="Shape" type="CollisionShape3D" parent="Burned_Furniture_Fragments/Furn_BurnedCabinet_EastConservatory/Col"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("Shape_CabinetObstacle")
+
+[node name="Furn_CarvedPanels_WestForecourt" parent="Burned_Furniture_Fragments" instance=ExtResource("17_furn_panels")]
+position = Vector3(-7.4, 0.925, 13.8)
+rotation_degrees = Vector3(0, 22, 0)
+
+[node name="Furn_BurntDebris_ConservatorySW" parent="Burned_Furniture_Fragments" instance=ExtResource("18_furn_debris")]
+position = Vector3(12.2, 0.0, 26.6)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="Furn_BurntDebris_PorchWest" parent="Burned_Furniture_Fragments" instance=ExtResource("18_furn_debris")]
+position = Vector3(-3.4, 1.165, 8.6)
+rotation_degrees = Vector3(0, -28, 0)

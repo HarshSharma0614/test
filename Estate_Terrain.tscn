@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://assets/cutscenes/opening_flashback/materials/mat_estate_terrain.tres" id="1_terrain_mat"]
+
+[sub_resource type="PlaneMesh" id="Mesh_Terrain"]
+material = ExtResource("1_terrain_mat")
+size = Vector2(520, 520)
+subdivide_width = 64
+subdivide_depth = 64
+
+[node name="Estate_Terrain" type="Node3D"]
+
+[node name="TerrainGround" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Mesh_Terrain")

@@ -1,0 +1,182 @@
+ASHES AT 2:13 — SCENE 1 COMPLETE ASSET BUNDLE (scene_1.zip)
+Generated: 2026-12-19 16:31:32
+Total Files: 163
+============================================================================
+
+FOLDER CONTENTS:
+  01_House_Models/                      - Intact & Burned Ancestral Mansion exterior GLBs
+  02_Kavita_Character_V04/              - Kavita V04 Main + Suit Variant + Separate Suit GLBs, PBR textures & rig docs
+  03_Scene1_Hero_Props/                 - Burned Bench, Broken Photo Frame, PLAY Physical Plate (+ collision proxy) & PBR maps
+  04_Exterior_Environment_Items/        - All 24 exterior GLBs (Boundary Walls, Gate & Pillars, Trees, Vegetation, Ground, Fire Debris)
+  05_Damage_Assets/                     - All 15 damage GLBs (5 Broken Windows, 5 Glass Shards, 5 Burned Furniture Fragments)
+  06_Environment_Textures_And_Shaders/  - Ground PBR textures + Sky/Wind/Fire/Smoke/Terrain/Reveal shaders
+  07_Scene1_Audio_SFX/                  - All 16 Scene 1 environmental/foley WAV SFX + Audio Cue Sheet
+  08_Story_And_Specs/                   - Canonical Opening Story (v1.0 & v1.1) + Master Cinematic Specification
+  09_Godot_Scene_And_Scripts_Reference/ - Godot .tscn layout scenes & controller scripts (exact transforms/cameras/timelines)
+
+FULL FILE LIST:
+  01_House_Models/Mansion_Exterior_Original.glb                                                   9.50 MB
+  01_House_Models/Mansion_Exterior_Burned_Flashback.glb                                           9.50 MB
+  02_Kavita_Character_V04/KAVITA_AURA_MainCharacter_FaceRefined_V04.glb                          77.92 MB
+  02_Kavita_Character_V04/KAVITA_V04_SuitVariant.glb                                             80.17 MB
+  02_Kavita_Character_V04/KAVITA_V03_Suit_Outfit.glb                                             80.17 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_EyeIris_2048x1024.png                               0.37 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_EyeWhite_1024x512.png                               0.11 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_FaceBrow_1024x256.png                               0.03 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_Face_BaseColor_2048.png                             2.98 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_Face_NormalMap_2048.png                             6.38 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_Face_RoughnessMap_2048.png                          2.58 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_IndianSuit_Dupatta_1024.png                         0.81 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_IndianSuit_Kameez_1024.png                          0.60 MB
+  02_Kavita_Character_V04/Textures/KAVITA_V04_IndianSuit_Salwar_1024.png                          0.72 MB
+  02_Kavita_Character_V04/Docs/ASSET_MANIFEST.txt                                                 0.00 MB
+  02_Kavita_Character_V04/Docs/FACIAL_BLENDSHAPE_VALIDATION.md                                    0.00 MB
+  02_Kavita_Character_V04/Docs/SKELETON_PRESERVATION_REPORT.md                                    0.00 MB
+  02_Kavita_Character_V04/Docs/SUIT_OUTFIT_COMPATIBILITY_REPORT.md                                0.00 MB
+  03_Scene1_Hero_Props/01_Burned_Bench/Opening_Bench_Burned_Final.glb                             1.07 MB
+  03_Scene1_Hero_Props/02_Broken_Photo_Frame/Opening_PhotoFrame_Broken_Final.glb                  0.25 MB
+  03_Scene1_Hero_Props/03_PLAY_Physical_Plate/Opening_PLAY_PhysicalPlate_Final.glb                0.19 MB
+  03_Scene1_Hero_Props/03_PLAY_Physical_Plate/PLAYPlate_CollisionProxy.glb                        0.00 MB
+  03_Scene1_Hero_Props/Textures/Photo_Image_Replaceable_Sepia.png                                 2.28 MB
+  03_Scene1_Hero_Props/Textures/T_Bench_CharredWood_Albedo.png                                    2.08 MB
+  03_Scene1_Hero_Props/Textures/T_Bench_CharredWood_Normal.png                                    0.16 MB
+  03_Scene1_Hero_Props/Textures/T_Bench_CharredWood_Roughness.png                                 0.02 MB
+  03_Scene1_Hero_Props/Textures/T_Bench_WeatheredIron_Albedo.png                                  2.32 MB
+  03_Scene1_Hero_Props/Textures/T_Bench_WeatheredIron_Normal.png                                  0.16 MB
+  03_Scene1_Hero_Props/Textures/T_Bench_WeatheredIron_Roughness.png                               0.02 MB
+  03_Scene1_Hero_Props/Textures/T_GlassFracture_Normal.png                                        0.16 MB
+  03_Scene1_Hero_Props/Textures/T_GlassRemnant_Mask.png                                           0.02 MB
+  03_Scene1_Hero_Props/Textures/T_GlassRemnant_Roughness.png                                      0.02 MB
+  03_Scene1_Hero_Props/Textures/T_PLAYPlate_AgedBronze_Albedo.png                                 2.32 MB
+  03_Scene1_Hero_Props/Textures/T_PLAYPlate_AgedBronze_Normal.png                                 0.16 MB
+  03_Scene1_Hero_Props/Textures/T_PLAYPlate_AgedBronze_Roughness.png                              0.02 MB
+  03_Scene1_Hero_Props/Textures/T_PLAYPlate_RaisedBrass_Albedo.png                                2.32 MB
+  03_Scene1_Hero_Props/Textures/T_PhotoFrame_WoodBronze_Albedo.png                                2.08 MB
+  03_Scene1_Hero_Props/Textures/T_PhotoFrame_WoodBronze_Normal.png                                0.16 MB
+  03_Scene1_Hero_Props/Textures/T_PhotoFrame_WoodBronze_Roughness.png                             0.02 MB
+  03_Scene1_Hero_Props/Textures/T_PhotoPaper_Roughness.png                                        0.02 MB
+  03_Scene1_Hero_Props/Textures/T_PhotoPaper_Subtle_Normal.png                                    0.16 MB
+  04_Exterior_Environment_Items/Boundary_Walls/Wall_Broken_Breach_4m.glb                          0.66 MB
+  04_Exterior_Environment_Items/Boundary_Walls/Wall_Corner_90Deg.glb                              0.60 MB
+  04_Exterior_Environment_Items/Boundary_Walls/Wall_End_Pier_Terminus.glb                         0.42 MB
+  04_Exterior_Environment_Items/Boundary_Walls/Wall_Straight_4m_CrackedDamaged.glb                0.61 MB
+  04_Exterior_Environment_Items/Boundary_Walls/Wall_Straight_4m_Weathered.glb                     0.60 MB
+  04_Exterior_Environment_Items/Fire_Damage_Props/FireProp_BrokenRoofTiles_Scatter.glb            0.52 MB
+  04_Exterior_Environment_Items/Fire_Damage_Props/FireProp_CharredBeams_And_TimberDebris.glb      0.42 MB
+  04_Exterior_Environment_Items/Fire_Damage_Props/FireProp_CrackedMasonry_And_AshRubble.glb       1.02 MB
+  04_Exterior_Environment_Items/Gate/Gate_StonePillar_Left_Intact.glb                             1.13 MB
+  04_Exterior_Environment_Items/Gate/Gate_StonePillar_Right_Damaged.glb                           1.14 MB
+  04_Exterior_Environment_Items/Gate/Gate_WroughtIron_Leaf_Left.glb                               0.57 MB
+  04_Exterior_Environment_Items/Gate/Gate_WroughtIron_Leaf_Right.glb                              0.58 MB
+  04_Exterior_Environment_Items/Ground_and_Driveway/Ground_BrokenStonePaving_Cluster.glb          0.41 MB
+  04_Exterior_Environment_Items/Ground_and_Driveway/Ground_DamagedPathway_Section.glb             0.62 MB
+  04_Exterior_Environment_Items/Ground_and_Driveway/Ground_FallenBranches_And_StoneDebris.glb     0.81 MB
+  04_Exterior_Environment_Items/Ground_and_Driveway/Ground_WeatheredOutdoorProps_UrnAndBench.glb    0.39 MB
+  04_Exterior_Environment_Items/Trees/Tree_AncestralBanyan_Twisted.glb                            0.25 MB
+  04_Exterior_Environment_Items/Trees/Tree_Dead_CharredSnag.glb                                   0.23 MB
+  04_Exterior_Environment_Items/Trees/Tree_IndianNeem_Mature_Tall.glb                             0.25 MB
+  04_Exterior_Environment_Items/Trees/Tree_PartiallyBurned_Scorched.glb                           0.44 MB
+  04_Exterior_Environment_Items/Vegetation/Veg_DeadBrush_And_FallenLeaves.glb                     0.22 MB
+  04_Exterior_Environment_Items/Vegetation/Veg_OvergrownBush_Cluster.glb                          0.23 MB
+  04_Exterior_Environment_Items/Vegetation/Veg_Wallside_WeedsAndFerns.glb                         0.02 MB
+  04_Exterior_Environment_Items/Vegetation/Veg_WildGrass_Patch.glb                                0.01 MB
+  05_Damage_Assets/Broken_Windows/Window_BrokenFrame_DamagedTrim.glb                              1.12 MB
+  05_Damage_Assets/Broken_Windows/Window_Burned_CollapsedFrame.glb                                1.13 MB
+  05_Damage_Assets/Broken_Windows/Window_Grille_BentDamaged.glb                                   0.53 MB
+  05_Damage_Assets/Broken_Windows/Window_Haveli_BrokenFrame.glb                                   1.13 MB
+  05_Damage_Assets/Broken_Windows/Window_Shutters_WarpedCharred.glb                               1.24 MB
+  05_Damage_Assets/Burned_Furniture_Fragments/FurnFrag_BurnedCabinet_DrawerFragments.glb          0.95 MB
+  05_Damage_Assets/Burned_Furniture_Fragments/FurnFrag_BurntDebris_Cluster.glb                    1.13 MB
+  05_Damage_Assets/Burned_Furniture_Fragments/FurnFrag_CarvedWooden_Panels.glb                    0.96 MB
+  05_Damage_Assets/Burned_Furniture_Fragments/FurnFrag_CharredChair_Fragments.glb                 0.75 MB
+  05_Damage_Assets/Burned_Furniture_Fragments/FurnFrag_CollapsedTable_Fragments.glb               0.74 MB
+  05_Damage_Assets/Glass_Shards/Glass_Mixed_WithAshAndDebris.glb                                  1.04 MB
+  05_Damage_Assets/Glass_Shards/Glass_Scatter_BelowWindow.glb                                     0.93 MB
+  05_Damage_Assets/Glass_Shards/Glass_ShardCluster_Large.glb                                      0.22 MB
+  05_Damage_Assets/Glass_Shards/Glass_ShardCluster_Medium.glb                                     0.21 MB
+  05_Damage_Assets/Glass_Shards/Glass_ShardCluster_Small.glb                                      0.20 MB
+  06_Environment_Textures_And_Shaders/Ground_Textures/tex_charred_timber_soot.jpg                 0.99 MB
+  06_Environment_Textures_And_Shaders/Ground_Textures/tex_estate_cobblestone.jpg                  1.15 MB
+  06_Environment_Textures_And_Shaders/Ground_Textures/tex_estate_grass_turf.jpg                   1.37 MB
+  06_Environment_Textures_And_Shaders/Ground_Textures/tex_estate_terrain_soil.jpg                 1.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/blue_cloudy_horror_sky.gdshader                     0.01 MB
+  06_Environment_Textures_And_Shaders/Shaders/estate_terrain_realism.gdshader                     0.01 MB
+  06_Environment_Textures_And_Shaders/Shaders/menu_floor_reveal.gdshader                          0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/scarf_wind_flutter.gdshader                         0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/fire_particle.gdshader                              0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_particle_ash.tres                               0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_particle_ember.tres                             0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_particle_fire.tres                              0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_particle_smoke.tres                             0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/smoke_particle.gdshader                             0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/tex_particle_soft_radial.tres                       0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/estate_terrain_blend.gdshader                       0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_boundary_stone.tres                             0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_cobble_driveway.tres                            0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_courtyard_paving.tres                           0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_estate_terrain.tres                             0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_fountain_stone.tres                             0.00 MB
+  06_Environment_Textures_And_Shaders/Shaders/mat_wet_asphalt.tres                                0.00 MB
+  07_Scene1_Audio_SFX/AUDIO_CUE_SHEET.json                                                        0.01 MB
+  07_Scene1_Audio_SFX/AUDIO_CUE_SHEET.md                                                          0.00 MB
+  07_Scene1_Audio_SFX/sfx/sfx_cloth_movement.wav                                                  0.04 MB
+  07_Scene1_Audio_SFX/sfx/sfx_door_hand_contact.wav                                               0.01 MB
+  07_Scene1_Audio_SFX/sfx/sfx_fire_bench_crackle.wav                                              0.23 MB
+  07_Scene1_Audio_SFX/sfx/sfx_fire_brigade_siren.wav                                              0.23 MB
+  07_Scene1_Audio_SFX/sfx/sfx_fire_house_roar.wav                                                 0.23 MB
+  07_Scene1_Audio_SFX/sfx/sfx_flashback_whoosh_drop.wav                                           0.10 MB
+  07_Scene1_Audio_SFX/sfx/sfx_footstep_gravel.wav                                                 0.01 MB
+  07_Scene1_Audio_SFX/sfx/sfx_footstep_stone.wav                                                  0.04 MB
+  07_Scene1_Audio_SFX/sfx/sfx_horror_drone_loop.wav                                               0.25 MB
+  07_Scene1_Audio_SFX/sfx/sfx_plate_metal_impact.wav                                              0.04 MB
+  07_Scene1_Audio_SFX/sfx/sfx_play_click.wav                                                      0.01 MB
+  07_Scene1_Audio_SFX/sfx/sfx_road_reveal_swell.wav                                               0.17 MB
+  07_Scene1_Audio_SFX/sfx/sfx_scarf_cloth_flutter.wav                                             0.34 MB
+  07_Scene1_Audio_SFX/sfx/sfx_trees_foliage_wind.wav                                              0.50 MB
+  07_Scene1_Audio_SFX/sfx/sfx_wind_ambient_loop.wav                                               0.67 MB
+  07_Scene1_Audio_SFX/sfx/sfx_wind_gust_swell.wav                                                 0.50 MB
+  08_Story_And_Specs/ASHES_AT_2_13_OPENING_CUTSCENE_CANONICAL_STORY_v1.md                         0.01 MB
+  08_Story_And_Specs/ASHES_AT_2_13_OPENING_CUTSCENE_CANONICAL_STORY_v1.1.md                       0.01 MB
+  08_Story_And_Specs/ASHES_AT_2_13_MASTER_OPENING_CINEMATIC_SCENE_SPECIFICATION_v1.md             0.19 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Broken_PhotoFrame_Blockout.tscn    0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Burned_Bench_Blockout.tscn        0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Final_Broken_PhotoFrame.tscn      0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Final_Burned_Bench.tscn           0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Final_PLAY_PhysicalPlate.tscn     0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Kavita_V04_CharacterRig.tscn      0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Opening_Cinematic.tscn            0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Opening_MainMenu_Overlay.tscn     0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Physical_Play_Plate.tscn          0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Play_Nameplate_Blockout.tscn      0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scenes/Suit_Memory_Stage.tscn            0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/cinematic_wind_controller.gd     0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/environment_realism_overrider.gd    0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/environment_state_controller.gd    0.03 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/final_props_pbr_binder.gd        0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/inspect_aura_and_mansion.gd      0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/inspect_final_props_and_v04.gd    0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/kavita_character_slot.gd         0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/kavita_v04_body_animator.gd      0.04 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/kavita_v04_facial_controller.gd    0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/kavita_v04_material_realism.gd    0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/opening_cinematic_audio_director.gd    0.02 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/opening_cinematic_master_director.gd    0.06 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/opening_cinematic_timeline.gd    0.02 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/opening_main_menu_overlay.gd     0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/opening_menu_reveal_controller.gd    0.02 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_cinematic/scripts/play_nameplate_controller.gd     0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Burned_Debris_And_Fire.tscn       0.02 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Burned_Mansion_Exterior.tscn      0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Estate_Boundary_And_Gate.tscn     0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Estate_Driveway_And_Road.tscn     0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Estate_Terrain.tscn               0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Estate_Trees_And_Vegetation.tscn    0.01 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scenes/Opening_Flashback.tscn            0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scripts/cloister_occlusion_control.gd    0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scripts/debris_ground_blend.gd           0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scripts/firelight_flicker.gd             0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scripts/gate_swing_controller.gd         0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scripts/glass_shard_polish.gd            0.00 MB
+  09_Godot_Scene_And_Scripts_Reference/opening_flashback/scripts/opening_flashback_director.gd    0.00 MB
+
+Total Uncompressed Size: 320.79 MB
